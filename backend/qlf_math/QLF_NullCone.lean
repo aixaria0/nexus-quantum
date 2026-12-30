@@ -29,7 +29,7 @@ lemma toSpectralMode_zero_zero (s : TopoString) :
       | phase p =>
           cases p <;>
             simp [elementMatrix, phaseMatrix, val_pos,
-              Matrix.cons_val_zero, Matrix.head_cons, Matrix.head_fin_const]
+              Matrix.cons_val_zero]
 
 -- The upstream phase counts have type Int, so their nonnegativity is
 -- a theorem, not an implicit fact available to arithmetic solvers.
