@@ -1,0 +1,38 @@
+name: Backend dependency reproduction
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - backend/**
+      - tests/backend-dependencies.py
+      - .github/workflows/backend-verify.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - backend/**
+      - tests/backend-dependencies.py
+      - .github/workflows/backend-verify.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install historical backend dependency pins
+        run: python -m pip install -r backend/requirements_agent_vqe.txt
+      - name: Verify resolved package dependencies
+        run: python -m pip check
+      - name: Check Python source syntax
+        run: python -m compileall -q backend
+      - name: Check isolated simulator dependency
+        env:
+          GEMINI_API_KEY: ''
+        run: python tests/backend-dependencies.py
