@@ -19,16 +19,37 @@ lemma toSpectralMode_zero_zero (s : TopoString) :
     (toSpectralMode s) 0 0 = (count_pos s : ℂ) := by
   induction s with
   | nil =>
-      rfl
+      simp [toSpectralMode, count_pos]
   | cons hd tl ih =>
-      unfold toSpectralMode at *
-      simp only [List.map_cons, List.sum_cons, Matrix.add_apply, ih]
+      simp only [toSpectralMode, List.map_cons, List.sum_cons]
+      rw [show (List.map elementMatrix tl).sum = toSpectralMode tl from rfl,
+        Matrix.add_apply, ih, count_pos_cons, Int.cast_add]
+      cases hd with
+      | gauge => simp [elementMatrix, val_pos]
+      | phase p =>
+          cases p <;>
+            simp [elementMatrix, phaseMatrix, val_pos,
+              Matrix.cons_val_zero]
+
+-- The upstream phase counts have type Int, so their nonnegativity is
+-- a theorem, not an implicit fact available to arithmetic solvers.
+private lemma nullcone_count_pos_nonneg (s : TopoString) : 0 ≤ count_pos s := by
+  induction s with
+  | nil => simp [count_pos]
+  | cons hd tl ih =>
       rw [count_pos_cons]
       cases hd with
-      | gauge =>
-          rfl
-      | phase p =>
-          cases p <;> rfl
+      | gauge => simpa [val_pos] using ih
+      | phase p => cases p <;> simp [val_pos] <;> omega
+
+private lemma nullcone_count_neg_nonneg (s : TopoString) : 0 ≤ count_neg s := by
+  induction s with
+  | nil => simp [count_neg]
+  | cons hd tl ih =>
+      rw [count_neg_cons]
+      cases hd with
+      | gauge => simpa [val_neg] using ih
+      | phase p => cases p <;> simp [val_neg] <;> omega
 
 /--
 A pure-phase string with zero positive and negative counts is empty.
@@ -42,13 +63,14 @@ lemma pure_zero_count_implies_empty (s : TopoString)
   | nil =>
       rfl
   | cons hd tl =>
-      have ⟨p, hp_eq⟩ :=
-        h_pure hd (List.mem_cons_self hd tl)
-      cases p
-      · subst hp_eq
+      obtain ⟨p, rfl⟩ := h_pure hd (List.Mem.head _)
+      cases p with
+      | pos =>
+        have h_nonneg := nullcone_count_pos_nonneg tl
         rw [count_pos_cons, val_pos] at h_pos_zero
         omega
-      · subst hp_eq
+      | neg =>
+        have h_nonneg := nullcone_count_neg_nonneg tl
         rw [count_neg_cons, val_neg] at h_neg_zero
         omega
 
@@ -103,3 +125,5 @@ theorem zfa_implies_null_spectral (s : TopoString)
   · exact hc_eq
 
 end QLF
+
+#print axioms QLF.zfa_implies_null_spectral
