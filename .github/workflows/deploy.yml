@@ -21,8 +21,9 @@ jobs:
       - name: Checkout Quantum Logical Framework
         uses: actions/checkout@v4
         with:
-          repository: jimscarver/quantum-logical-framework
-          ref: main
+          repository: rhovision-org/quantum-logical-framework
+          # Explicitly reviewed QLF source and its committed Mathlib/Lean pins.
+          ref: ba4f456e1267b0dcdcac54ba7e3539788b478908
           path: quantum-logical-framework
 
       - name: Install Lean
@@ -39,6 +40,10 @@ jobs:
           lean --version
           lake --version
 
+      - name: Fetch upstream Mathlib cache
+        working-directory: quantum-logical-framework
+        run: lake exe cache get
+
       - name: Build upstream QLF
         working-directory: quantum-logical-framework
         run: |
@@ -53,4 +58,4 @@ jobs:
       - name: Machine-check QLF_NullCone
         working-directory: quantum-logical-framework
         run: |
-          lake env lean lean/QLF_NullCone.lean
+          lake env lean -DwarningAsError=true lean/QLF_NullCone.lean
