@@ -1,5 +1,8 @@
 # Nexus Quantum Agent-VQE: Installation & Setup Guide
 
+> **Historical prototype notes, not an assurance certificate.** The current evidence boundary is defined in [README.md](README.md#evidence-boundary). The public Pages preview is synthetic; the Python numeric policies are not extracted Lean proofs, circuit scores are heuristic, and the mitigation metrics are mock values. Do not interpret these earlier aspirations as tested production, verified convergence, or hardware results. See the [formal CI runs](https://github.com/aixaria0/nexus-quantum/actions/workflows/deploy.yml) for exact-revision proof status.
+
+
 ## Prerequisites
 
 - Python 3.10+
@@ -28,7 +31,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 # Install dependencies
 pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements_agent_vqe.txt
 
 # Set Gemini API key (optional)
 export GEMINI_API_KEY="your-gemini-api-key"
@@ -312,7 +315,7 @@ result = self.simulator.run(qc, shots=1024).result()  # ← Adjust
 FROM python:3.11-slim
 WORKDIR /app
 COPY backend/requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install -r requirements_agent_vqe.txt
 COPY backend .
 EXPOSE 8000
 CMD ["uvicorn", "main_agent_vqe:app", "--host", "0.0.0.0", "--port", "8000"]

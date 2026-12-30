@@ -1,61 +1,64 @@
-# 🌌 NEXUS QUANTUM
+# Nexus Quantum
+
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Formal Verification](https://img.shields.io/badge/Verified-Lean_4-emerald.svg)](#-the-breakthrough-machine-checked-formal-artifact)
-A **formal-verification-first** quantum optimization framework. NEXUS QUANTUM bridges the gap between AI-driven heuristics and strict mathematical boundaries by combining AI-guided VQE optimization, **machine-checked Lean 4 constraint validation**, quantum simulation, and zero-noise extrapolation (ZNE).
-### 🚀 Live Telemetry & Demo
-Monitor the live system state at **[Nexus Quantum](https://aixaria0.github.io/nexus-quantum/)**. 
-The interactive dashboard streams four concurrent processes:
-1. **Cognitive Engine** (AI parameter proposals)
-2. **QLF Null-Cone Boundary** (Real-time logical constraints)
-3. **VQE Energy Topology** (State convergence)
-4. **Hardware ZNE Mitigation** (Error reduction)
----
-## 🔬 The Breakthrough: Machine-Checked Formal Artifact
-Standard quantum workflows rely on probabilistic or heuristic bounds. NEXUS QUANTUM introduces an uncompromising mathematical boundary layer. 
-The defining contribution of this repository is the public, machine-checked artifact: `QLF_NullCone.lean`. 
-    
-This Lean 4 module **formally verifies the spectral-mode geometric boundary condition**. It mathematically proves that topological strings converge to a scalar multiple of the identity without collapsing to the origin (the $\delta = 1$ invariant lock). This provides a verified, axiom-free control mechanism that strictly blocks invalid AI execution paths before they can ever reach the quantum simulator.
----
-## ⚙️ Pipeline Architecture
-The system architecture enforces a strict, four-stage validation and execution pipeline:
+[![QLF Formal Verification](https://github.com/aixaria0/nexus-quantum/actions/workflows/deploy.yml/badge.svg)](https://github.com/aixaria0/nexus-quantum/actions/workflows/deploy.yml)
 
-| Stage | Component | Responsibility | Location |
-| :--- | :--- | :--- | :--- |
-| **1** | **Cognitive Engine** | Analyzes topology and proposes VQE parameter updates. | `backend/` |
-| **2** | **QLF Null-Cone** | Executes Lean 4 constraint proofs; rejects invalid proposals. | `backend/` |
-| **3** | **VQE Simulation** | Simulates energy convergence toward the target ground state. | `backend/` |
-| **4** | **Hardware ZNE** | Applies zero-noise extrapolation to filter hardware-level noise. | `backend/` |
+An experimental quantum-computation research workbench exploring how explicit mathematical conditions and bounded parameter policies can inform optimization workflows. The repository retains a Lean 4 null-cone artifact, a Python/FastAPI prototype, and a browser visualization.
 
----
-## 🔒 Verified Constraints
-The formal verification layer currently enforces the following bounds:
-*   **Rotation Angles:** $\theta \in [0, 2\pi]$
-*   **Ground State Energy:** $\in [-10, 10]$ Ha
-*   **Fidelity:** $\in [0, 1]$
-*   **Spectral Scalar:** Formally verified non-zero ($\in [0.01, 1.0]$)
-*   **Gate Count:** $> 0$
----
-## 🛠 Quick Start
+## Explore the project
+
+- [Public browser preview](https://aixaria0.github.io/nexus-quantum/) — illustrative, client-side dashboard, not a live experiment or hardware telemetry.
+- [Formal artifact](backend/qlf_math/QLF_NullCone.lean) — theorem source and exact hypotheses.
+- [Formal verification runs](https://github.com/aixaria0/nexus-quantum/actions/workflows/deploy.yml) — authoritative status for each checked revision.
+
+## Evidence boundary
+
+The Lean artifact states that a nonempty, pure-phase QLF string satisfying `achieves_ZFA` has a spectral mode equal to a nonzero complex scalar times the identity matrix. It is a statement about that mathematical representation, not a proof of physical quantum optimization, a universal energy bound, or a numerical optimization policy.
+
+The last recorded formal verification at revision [`d1cbd36`](https://github.com/aixaria0/nexus-quantum/commit/d1cbd3623f3877c4f2f70b272ff107b81dc30be9) [failed at the Null Cone check](https://github.com/aixaria0/nexus-quantum/actions/runs/34379861313/job/102561754859). An earlier green Pages deployment is not evidence that Lean passed. Inspect the check results for the exact revision under review. Until a passing check is available, the theorem is a candidate formal artifact, not a verified result.
+
+| Component | Present scope |
+|---|---|
+| Lean 4 null-cone artifact | Mathematical definitions and a theorem over QLF phase strings; the exact revision must be machine-checked. |
+| Python constraint policy | Runtime numeric checks; bounds are application choices, not a refinement proof of the Lean theorem. |
+| Circuit prototype | Qiskit Aer sampling; the energy score and spectral scalar are heuristics/proxies, not Hamiltonian expectations or proof certificates. |
+| Mitigation prototype | Illustrative fold-factor/mitigation metrics, not measured hardware ZNE. |
+| Public browser preview | Scripted messages and a synthetic trace; no backend connection, live prover, simulator execution, hardware or measured error reduction. |
+
+In particular, this repository does **not** establish that the Lean theorem enforces the Python numeric bounds, that a valid policy sample proves convergence, or that hardware errors have been reduced.
+
+## Run the offline preview-behavior check
+
+Open `index.html` to see the documented browser presentation. The page uses CDN-hosted presentation dependencies, so a connection (or locally cached dependencies) is needed for rendering. The preview behavior can be checked without network access or credentials:
+
 ```bash
-# Install dependencies
-pip install fastapi uvicorn qiskit qiskit-aer pydantic google-generativeai websockets
-    
-# Configure environment
-export GEMINI_API_KEY="your-gemini-api-key"
-    
-# Launch the verification backend
+node tests/static-preview.test.cjs
+```
+
+## Experimental backend
+
+The prototype uses the separately listed backend dependencies:
+
+```bash
 cd backend
+python3.11 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements_agent_vqe.txt
+unset GEMINI_API_KEY
 python main_agent_vqe.py
 ```
-*The verified quantum payloads will begin streaming on `localhost:8000`.*
----
-## 📂 Repository Structure
-*   `backend/` — Core agent logic, Lean 4 bridge, and FastAPI service
-*   `frontend/` — Interactive telemetry dashboard
-*   `.github/workflows/` — CI/CD pipelines
-*   `README_AGENT_VQE.md` — Deep dive into the Cognitive Engine logic
-*   `SETUP_AGENT_VQE.md` — Detailed local deployment guide
----
-## 🖋 Author
-**Aria Fani** | [AixAria](https://github.com/aixaria0)  
-*Demonstrating formal logic as the ultimate control layer for autonomous quantum systems.*
+
+This is the intended experimental entry point, not a claim that the pinned historical dependencies have been installed and exercised on every platform. Without an API key the parameter proposer runs in mock mode. The service is not the GitHub Pages application.
+
+See the [architecture notes](README_AGENT_VQE.md) and [setup guide](SETUP_AGENT_VQE.md) for historical design context; their original descriptions of the proposed system should be read alongside the evidence boundary above.
+
+## Repository layout
+
+- `backend/qlf_math/` — Lean 4 theorem source
+- `backend/backend/` — experimental numerical policy, circuit and streaming code
+- `backend/main_agent_vqe.py` — experimental service entry point
+- `frontend/` — experimental frontend sources
+- `index.html` — static browser preview
+- `.github/workflows/` — verification and deployment workflows
+
+**Aria Fani** | [AixAria](https://github.com/aixaria0)

@@ -1,5 +1,8 @@
 # Nexus Quantum Agent-VQE Revolution
 
+> **Historical prototype notes, not an assurance certificate.** The current evidence boundary is defined in [README.md](README.md#evidence-boundary). The public Pages preview is synthetic; the Python numeric policies are not extracted Lean proofs, circuit scores are heuristic, and the mitigation metrics are mock values. Do not interpret these earlier aspirations as tested production, verified convergence, or hardware results. See the [formal CI runs](https://github.com/aixaria0/nexus-quantum/actions/workflows/deploy.yml) for exact-revision proof status.
+
+
 ## Overview
 
 A **production-grade quantum circuit optimization platform** that combines:
@@ -182,7 +185,7 @@ class RealtimeStreamingPipeline:
 cd backend
 
 # Install dependencies
-pip install -r requirements.txt
+pip install -r requirements_agent_vqe.txt
 
 # Set Gemini API key (optional; system works in mock mode without it)
 export GEMINI_API_KEY="your-api-key-here"
